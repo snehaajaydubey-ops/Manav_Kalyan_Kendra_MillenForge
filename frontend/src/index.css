@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Requested Manav Kalyan Kendra Colour Palette */
+  --color-medical-50: #f4f8fb;
+  --color-medical-100: #e2eef6;
+  --color-medical-200: #c3dced;
+  --color-medical-500: #1b72b2;
+  --color-medical-600: #145a8d;
+  --color-medical-700: #0f4770;
+  --color-medical-900: #183247;
+
+  --color-teal-50: #effaf9;
+  --color-teal-100: #d1f4f0;
+  --color-teal-600: #159b91;
+  --color-teal-700: #107b73;
+
+  --color-surface-50: #f4f8fb;
+  --color-surface-100: #ebf2f7;
+
+  --color-ink-navy: #183247;
+  --color-ink-muted: #64748b;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #183247;
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+    color: #183247;
+  }
+}
+
+.container-page {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
