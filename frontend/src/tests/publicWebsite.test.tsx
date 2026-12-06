@@ -21,7 +21,7 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     ['/departments/orthopaedics', /^Orthopaedics$/i],
     ['/departments/general-medicine', /^General Medicine$/i],
     ['/doctors', /Our Doctors/i],
-    ['/doctors/consultant-general-medicine-placeholder', /Consultant Physician \(Placeholder Profile\)/i],
+    ['/doctors/dr-v-s-lokare', /Dr\. V\. S\. Lokare/i],
     ['/medical-services', /Medical Services/i],
     ['/diagnostics', /Diagnostic Services/i],
     ['/health-packages', /Health Check-up Packages/i],
@@ -73,8 +73,12 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('filters doctors by search and speciality and shows empty state on mismatch', () => {
+  it('filters doctors by search and speciality, renders Book Appointment links, and shows empty state on mismatch', () => {
     renderRoute('/doctors')
+    const bookLinks = screen.getAllByRole('link', { name: /Book Appointment/i })
+    expect(bookLinks.length).toBeGreaterThan(0)
+    expect(bookLinks[0]).toHaveAttribute('href', expect.stringContaining('/book-appointment?'))
+
     const searchInput = screen.getByLabelText(/Search doctors/i)
     fireEvent.change(searchInput, { target: { value: 'NonexistentSpecialityXYZ' } })
     expect(screen.getByText(/No matching doctor profiles found/i)).toBeInTheDocument()
@@ -131,7 +135,7 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
       target: { value: 'dermatology' },
     })
     fireEvent.change(screen.getByLabelText(/Select Doctor/i), {
-      target: { value: 'consultant-dermatology-placeholder' },
+      target: { value: 'dr-sunil-gandhi' },
     })
     fireEvent.click(screen.getByRole('button', { name: /Continue/i }))
     expect(screen.getByRole('status')).toHaveTextContent(/Backend Slot Engine Pending/i)

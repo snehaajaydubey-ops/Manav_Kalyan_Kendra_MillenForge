@@ -10,7 +10,7 @@ interface BreadcrumbItem {
 interface PageHeaderProps {
   eyebrow?: string
   title: string
-  description: string
+  description?: string
   breadcrumbs?: BreadcrumbItem[]
 }
 
@@ -52,9 +52,11 @@ export function PageHeader({
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             {title}
           </h1>
-          <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
-            {description}
-          </p>
+          {description && (
+            <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+              {description}
+            </p>
+          )}
         </div>
       </div>
     </section>

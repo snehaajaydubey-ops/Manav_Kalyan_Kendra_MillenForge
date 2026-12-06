@@ -69,10 +69,12 @@ export function DoctorDetailsPage() {
             </Button>
           </div>
 
-          <VerificationNotice
-            title="Placeholder Profile Notice"
-            message="This is a development placeholder record. Verified clinician name, qualification, registration number, consultation fee, and OPD schedule will be populated from the Hospital Admin Panel."
-          />
+          {doctor.isPlaceholder && (
+            <VerificationNotice
+              title="Placeholder Profile Notice"
+              message="This is a development placeholder record. Verified clinician name, qualification, registration number, consultation fee, and OPD schedule will be populated from the Hospital Admin Panel."
+            />
+          )}
 
           <Card>
             <CardHeader>
@@ -82,7 +84,9 @@ export function DoctorDetailsPage() {
                 </div>
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="verification">Placeholder Record</Badge>
+                    <Badge variant={doctor.isPlaceholder ? 'verification' : 'medical'}>
+                      {doctor.isPlaceholder ? 'Placeholder Record' : 'OPD Consultant'}
+                    </Badge>
                     <span className="text-xs font-mono text-[#64748B]">
                       {doctor.doctorCode}
                     </span>
