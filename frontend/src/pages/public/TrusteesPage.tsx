@@ -52,7 +52,6 @@ export function TrusteesPage() {
         title="Trustees and Management"
         description="Directory of the Board of Trustees, Honorable Donor Trustees, and Medical Advisory Committee of Manav Kalyan Kendra."
         breadcrumbs={[
-          { label: 'About Us', to: '/about' },
           { label: 'Trustees & Management' },
         ]}
       />

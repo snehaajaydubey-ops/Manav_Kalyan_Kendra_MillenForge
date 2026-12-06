@@ -1,6 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { PublicLayout } from '@/components/layout/PublicLayout'
-import { AboutPage } from '@/pages/public/AboutPage'
 import { BookAppointmentPreviewPage } from '@/pages/public/BookAppointmentPreviewPage'
 import { ContactPage } from '@/pages/public/ContactPage'
 import { DepartmentDetailsPage } from '@/pages/public/DepartmentDetailsPage'
@@ -27,7 +26,6 @@ export function AppRoutes() {
     <Routes>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
         <Route path="/trustees" element={<TrusteesPage />} />
         <Route path="/departments" element={<DepartmentsPage />} />
         <Route path="/departments/:slug" element={<DepartmentDetailsPage />} />

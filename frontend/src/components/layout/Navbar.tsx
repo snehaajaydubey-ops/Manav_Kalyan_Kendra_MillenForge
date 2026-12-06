@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CalendarCheck, Clock, LogIn, MapPin, Menu, Phone, X } from 'lucide-react'
+import { CalendarCheck, LogIn, Menu, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
 import { MobileMenu } from '@/components/layout/MobileMenu'
 import { Button } from '@/components/ui/button'
@@ -8,7 +8,6 @@ import { cn } from '@/lib/utils'
 
 const PRIMARY_NAV = [
   { label: 'Home', to: '/', end: true },
-  { label: 'About Us', to: '/about' },
   { label: 'Departments', to: '/departments' },
   { label: 'Our Doctors', to: '/doctors' },
   { label: 'Trustees', to: '/trustees' },
@@ -27,36 +26,6 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-      {/* Top Hospital Utility Bar */}
-      <div className="bg-[#183247] text-slate-200 text-xs">
-        <div className="container-page flex flex-wrap items-center justify-between gap-2 py-2">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-teal-600" />
-              <span>
-                {HOSPITAL_PROFILE.addressLine}, {HOSPITAL_PROFILE.city}
-              </span>
-            </span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-slate-300">
-              <Phone className="h-3.5 w-3.5 text-teal-600" />
-              <span>{HOSPITAL_PROFILE.phoneLabel}</span>
-            </span>
-            <span className="hidden xl:inline-flex items-center gap-1.5 text-slate-300">
-              <Clock className="h-3.5 w-3.5 text-teal-600" />
-              <span>{HOSPITAL_PROFILE.opdHoursLabel}</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link to="/diagnostics" className="hidden sm:inline hover:text-white transition-colors">
-              Diagnostics
-            </Link>
-            <Link to="/faq" className="hover:text-white transition-colors">
-              Patient FAQ
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main Sticky Header */}
       <div className="container-page flex h-18 items-center justify-between gap-4">
         {/* Left: Logo + Name + Subtitle */}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { AppRoutes } from '@/App'
@@ -12,9 +12,28 @@ function renderRoute(initialEntry: string) {
 }
 
 describe('Phase 1 Public Website Routes & Interactive Flows', () => {
+  it('renders Prince Health Centre About Us, image, services, and branches on /', () => {
+    renderRoute('/')
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Prince Health Centre/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        /Prince Health Centre was established in 1991 by Shri Nemji Karamshi Gangar \(PhD\)/i,
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getAllByRole('img')).toHaveLength(1)
+    expect(screen.getByRole('heading', { level: 2, name: /^Our Services$/i })).toBeInTheDocument()
+    expect(screen.getByText('Family and Internal Medicine')).toBeInTheDocument()
+    expect(screen.getByText('Other Charitable Service')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Manav Kalyan Kendra – Branches/i }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Shri K.V.O. Jain Manav Seva Kendra')).toBeInTheDocument()
+    expect(screen.getByText('8879928421')).toBeInTheDocument()
+  })
+
   it.each([
-    ['/', /Compassionate Healthcare for Every Life/i],
-    ['/about', /About Manav Kalyan Kendra/i],
     ['/trustees', /Trustees and Management/i],
     ['/departments', /Departments and Specialities/i],
     ['/departments/dermatology', /^Dermatology$/i],
@@ -75,9 +94,12 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
 
   it('filters doctors by search and speciality, renders Book Appointment links, and shows empty state on mismatch', () => {
     renderRoute('/doctors')
-    const bookLinks = screen.getAllByRole('link', { name: /Book Appointment/i })
+    const bookLinks = within(screen.getByRole('main')).getAllByText(/^Book Appointment$/i)
     expect(bookLinks.length).toBeGreaterThan(0)
-    expect(bookLinks[0]).toHaveAttribute('href', expect.stringContaining('/book-appointment?'))
+    expect(bookLinks[0].closest('a')).toHaveAttribute(
+      'href',
+      expect.stringContaining('/book-appointment?'),
+    )
 
     const searchInput = screen.getByLabelText(/Search doctors/i)
     fireEvent.change(searchInput, { target: { value: 'NonexistentSpecialityXYZ' } })
