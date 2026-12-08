@@ -22,7 +22,10 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
         /Prince Health Centre was established in 1991 by Shri Nemji Karamshi Gangar \(PhD\)/i,
       ),
     ).toBeInTheDocument()
-    expect(screen.getAllByRole('img')).toHaveLength(1)
+    expect(within(screen.getByRole('main')).getAllByRole('img')).toHaveLength(1)
+    expect(screen.getAllByAltText('Manav Kalyan Kendra Logo')).toHaveLength(2)
+    expect(screen.getByText('98926 99518')).toBeInTheDocument()
+    expect(screen.getByText('98212 98086')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: /^Our Services$/i })).toBeInTheDocument()
     expect(screen.getByText('Family and Internal Medicine')).toBeInTheDocument()
     expect(screen.getByText('Other Charitable Service')).toBeInTheDocument()
@@ -34,7 +37,6 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
   })
 
   it.each([
-    ['/trustees', /Trustees and Management/i],
     ['/departments', /Departments and Specialities/i],
     ['/departments/dermatology', /^Dermatology$/i],
     ['/departments/orthopaedics', /^Orthopaedics$/i],
@@ -62,16 +64,24 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     ).toBeInTheDocument()
   })
 
-  it('displays all three trustee governance sections and opens a profile modal', () => {
+  it('renders the Our Trustees banner header and board members with village on /trustees', () => {
     renderRoute('/trustees')
-    expect(screen.getByRole('heading', { name: /Board of Trustees/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /Honorable Donor Trustees/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /Medical Advisory Committee/i })).toBeInTheDocument()
-
-    const viewButtons = screen.getAllByRole('button', { name: /View Profile/i })
-    fireEvent.click(viewButtons[0])
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
-    expect(screen.getByText(/Placeholder Profile — Pending Official Verification/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /^Our Trustees$/i })).toBeInTheDocument()
+    expect(screen.getByText(/Trustee & Social Worker/i)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /^Trustees$/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: /^Donor Trustees$/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: /^Medical Advisory Committee$/i }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Dr. Nemji K. Gangar')).toBeInTheDocument()
+    expect(screen.getByAltText('Dr. Nemji K. Gangar')).toBeInTheDocument()
+    expect(screen.getByText('Shri. Chandrakant V. Gogri')).toBeInTheDocument()
+    expect(screen.getByText('Shri Amarchand R. Gala')).toBeInTheDocument()
+    expect(screen.getByText('Dr. Ramesh Dedhia')).toBeInTheDocument()
+    const main = screen.getByRole('main')
+    expect(within(main).queryByText(/Case Paper Fee/i)).not.toBeInTheDocument()
+    expect(within(main).queryByText(/Book Appointment/i)).not.toBeInTheDocument()
+    expect(within(main).queryByText(/View Profile/i)).not.toBeInTheDocument()
   })
 
   it('filters departments by category and search on the Departments page', () => {

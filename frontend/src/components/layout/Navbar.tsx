@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CalendarCheck, LogIn, Menu, X } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
+import manavKalyanLogo from '@/assets/manav-kalyan-logo.png'
 import { MobileMenu } from '@/components/layout/MobileMenu'
 import { Button } from '@/components/ui/button'
 import { HOSPITAL_PROFILE } from '@/data/hospitalData'
@@ -33,27 +34,11 @@ export function Navbar() {
           to="/"
           className="flex items-center gap-3 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-medical-600 rounded-lg"
         >
-          <div
-            aria-label="Manav Kalyan Kendra Logo Placeholder"
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-medical-600 text-white shadow-xs"
-          >
-            <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
-              <path
-                d="M12 4.5v15M4.5 12h15"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              <circle
-                cx="12"
-                cy="12"
-                r="9.5"
-                stroke="currentColor"
-                strokeOpacity="0.4"
-                strokeWidth="1.5"
-              />
-            </svg>
-          </div>
+          <img
+            src={manavKalyanLogo}
+            alt="Manav Kalyan Kendra Logo"
+            className="h-11 w-11 shrink-0 rounded-full object-cover shadow-xs"
+          />
           <div>
             <span className="block font-heading text-sm font-extrabold tracking-wide text-[#183247] sm:text-base">
               MANAV KALYAN KENDRA

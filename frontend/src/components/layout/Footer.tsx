@@ -1,7 +1,15 @@
 import { Mail, MapPin, Phone, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import manavKalyanLogo from '@/assets/manav-kalyan-logo.png'
 import { HOSPITAL_PROFILE } from '@/data/hospitalData'
 import { publicCatalogService } from '@/services/publicCatalogService'
+
+const AMBULANCE_NUMBERS = [
+  { display: '98926 99518', href: 'tel:+919892699518' },
+  { display: '98921 71188', href: 'tel:+919892171188' },
+  { display: '98212 89083', href: 'tel:+919821289083' },
+  { display: '98212 98086', href: 'tel:+919821298086' },
+]
 
 const CURRENT_YEAR = new Date().getFullYear()
 
@@ -15,16 +23,11 @@ export function Footer() {
           {/* Logo, Name, Intro */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-medical-600 text-white">
-                <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
-                  <path
-                    d="M12 4.5v15M4.5 12h15"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
+              <img
+                src={manavKalyanLogo}
+                alt="Manav Kalyan Kendra Logo"
+                className="h-11 w-11 shrink-0 rounded-full bg-white object-cover shadow-xs"
+              />
               <div>
                 <h3 className="font-heading text-base font-bold text-white">
                   MANAV KALYAN KENDRA
@@ -123,7 +126,25 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                <span>{HOSPITAL_PROFILE.phoneLabel}</span>
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-teal-100">
+                    Ambulance Contact No.
+                  </p>
+                  <div className="grid grid-cols-2 gap-x-4 gap-y-1">
+                    {AMBULANCE_NUMBERS.map((num) => (
+                      <a
+                        key={num.display}
+                        href={num.href}
+                        className="hover:text-white transition-colors whitespace-nowrap"
+                      >
+                        {num.display}
+                      </a>
+                    ))}
+                  </div>
+                  <p className="text-xs text-slate-400">
+                    I.C.C.U., Sample &amp; Hearse Ambulance Available
+                  </p>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
