@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input, Select } from '@/components/ui/form-controls'
 import { usePageMeta } from '@/hooks/usePageMeta'
+import { QUALIFICATION_LEGEND } from '@/lib/doctorQualificationTheme'
 import { publicCatalogService } from '@/services/publicCatalogService'
 
 export function DoctorsPage() {
@@ -166,11 +167,21 @@ export function DoctorsPage() {
             />
           ) : (
             <div className="space-y-5">
-              <p className="text-sm sm:text-base font-medium text-[#64748B]">
-                Showing{' '}
-                <span className="font-bold text-[#183247]">{filteredDoctors.length}</span>{' '}
-                {filteredDoctors.length === 1 ? 'doctor' : 'doctors'}
-              </p>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm sm:text-base font-medium text-[#64748B]">
+                  Showing{' '}
+                  <span className="font-bold text-[#183247]">{filteredDoctors.length}</span>{' '}
+                  {filteredDoctors.length === 1 ? 'doctor' : 'doctors'}
+                </p>
+                <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#475569]">
+                  {QUALIFICATION_LEGEND.map((item) => (
+                    <span key={item.label} className="inline-flex items-center gap-1.5">
+                      <span className={`h-2.5 w-2.5 rounded-full ${item.dotClass}`} />
+                      {item.label}
+                    </span>
+                  ))}
+                </div>
+              </div>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {filteredDoctors.map((doc, index) => (
                   <DoctorCard key={doc.id} doctor={doc} animationIndex={index} />
