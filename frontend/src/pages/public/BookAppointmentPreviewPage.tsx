@@ -31,7 +31,9 @@ export function BookAppointmentPreviewPage() {
 
   const filteredDoctors = useMemo(() => {
     if (!selectedDept) return doctors
-    return doctors.filter((d) => d.departmentSlug === selectedDept)
+    return doctors.filter((d) =>
+      publicCatalogService.matchesDepartmentSlug(d.departmentSlug, selectedDept),
+    )
   }, [doctors, selectedDept])
 
   const selectedDeptObj = departments.find((d) => d.slug === selectedDept)

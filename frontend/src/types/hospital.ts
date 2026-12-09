@@ -1,5 +1,20 @@
 export type DepartmentCategory = 'allopathic' | 'ayush' | 'diagnostics' | 'allied'
 
+export type DepartmentFilterGroup =
+  | 'medical'
+  | 'surgical'
+  | 'diagnostics'
+  | 'alternative'
+
+export type DepartmentSectionGroup =
+  | 'medical_specialities'
+  | 'eye_ent_onco'
+  | 'surgical_super_speciality'
+  | 'orthopaedics_rehab'
+  | 'dental_specialities'
+  | 'diagnostic_services'
+  | 'alternative_wellness'
+
 export type TrusteeGroup = 'board' | 'donor' | 'advisory'
 
 export interface HospitalProfile {
@@ -22,14 +37,29 @@ export interface HospitalProfile {
 
 export interface Department {
   id: string
+  deptCode: string
   slug: string
   name: string
   category: DepartmentCategory
+  filterGroup: DepartmentFilterGroup
+  sectionGroup: DepartmentSectionGroup
+  appointmentOnly?: boolean
   summary: string
+  overview: string
+  conditionsAddressed: string[]
   services: string[]
+  faqs: Array<{ question: string; answer: string }>
+  imageUrl: string
+  imageAlt: string
   iconName: string
   isActive: boolean
   isVerifiedReference: boolean
+}
+
+export interface ProposedServiceNoticeItem {
+  name: string
+  sectionGroup: DepartmentSectionGroup
+  statusLabel: string
 }
 
 export interface DoctorDirectoryEntry {

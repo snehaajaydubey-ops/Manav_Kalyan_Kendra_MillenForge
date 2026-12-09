@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import { AppRoutes } from '@/App'
+import { DEPARTMENTS } from '@/data/departmentsData'
 
 function renderRoute(initialEntry: string) {
   return render(
@@ -36,11 +37,13 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     expect(screen.getByText('8879928421')).toBeInTheDocument()
   })
 
+  it('contains strictly the 53 official Manav Kalyan Kendra brochure departments', () => {
+    expect(DEPARTMENTS).toHaveLength(53)
+  })
+
   it.each([
-    ['/departments', /Departments and Specialities/i],
-    ['/departments/dermatology', /^Dermatology$/i],
-    ['/departments/orthopaedics', /^Orthopaedics$/i],
-    ['/departments/general-medicine', /^General Medicine$/i],
+    ['/trustees', /^Our Trustees$/i],
+    ['/departments', /Our Medical Departments/i],
     ['/doctors', /Our Doctors/i],
     ['/doctors/dr-v-s-lokare', /Dr\. V\. S\. Lokare/i],
     ['/medical-services', /Medical Services/i],
@@ -64,6 +67,18 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     ).toBeInTheDocument()
   })
 
+  it.each(DEPARTMENTS.map((dept) => [dept.slug, dept.name]))(
+    'renders department detail route /departments/%s with required sections',
+    (slug, name) => {
+      renderRoute(`/departments/${slug}`)
+      expect(screen.getByRole('heading', { level: 1, name })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: /Department Overview/i })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: /Conditions & Concerns Addressed/i })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: /Services Offered/i })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: /Related Departments/i })).toBeInTheDocument()
+    },
+  )
+
   it('renders the Our Trustees banner header and board members with village on /trustees', () => {
     renderRoute('/trustees')
     expect(screen.getByRole('heading', { level: 1, name: /^Our Trustees$/i })).toBeInTheDocument()
@@ -84,22 +99,86 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     expect(within(main).queryByText(/View Profile/i)).not.toBeInTheDocument()
   })
 
-  it('filters departments by category and search on the Departments page', () => {
+  it('filters departments by all filter tabs and search on /departments', () => {
     renderRoute('/departments')
     expect(
-      screen.getByRole('heading', { level: 3, name: 'General Medicine' }),
+      screen.getByRole('heading', { level: 3, name: 'Consulting (Physician)' }),
     ).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { level: 3, name: 'Ayurveda' }),
     ).toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'AYUSH' }))
+    // Filter: Alternative Medicine
+    fireEvent.click(screen.getByRole('tab', { name: /Alternative Medicine/i }))
     expect(
       screen.getByRole('heading', { level: 3, name: 'Ayurveda' }),
     ).toBeInTheDocument()
     expect(
-      screen.queryByRole('heading', { level: 3, name: 'General Medicine' }),
+      screen.queryByRole('heading', { level: 3, name: 'Consulting (Physician)' }),
     ).not.toBeInTheDocument()
+
+    // Filter: Diagnostic Services
+    fireEvent.click(screen.getByRole('tab', { name: /Diagnostic Services/i }))
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Pathology' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('heading', { level: 3, name: 'Ayurveda' }),
+    ).not.toBeInTheDocument()
+
+    // Filter: Surgical Specialities
+    fireEvent.click(screen.getByRole('tab', { name: /Surgical Specialities/i }))
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Orthopaedic' }),
+    ).toBeInTheDocument()
+
+    // Filter: Medical Specialities + search empty state
+    fireEvent.click(screen.getByRole('tab', { name: /Medical Specialities/i }))
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Consulting (Physician)' }),
+    ).toBeInTheDocument()
+
+    const searchBox = screen.getByPlaceholderText(/Search departments or medical specialities/i)
+    fireEvent.change(searchBox, { target: { value: 'UnknownSpecialityXYZ' } })
+    expect(screen.getByText(/No matching departments found/i)).toBeInTheDocument()
+  })
+
+  it('links Centres of Care spotlight cards directly to their corresponding department sections', () => {
+    renderRoute('/departments')
+    const sectionIds = [
+      'section-medical_specialities',
+      'section-surgical_super_speciality',
+      'section-eye_ent_onco',
+      'section-orthopaedics_rehab',
+      'section-dental_specialities',
+      'section-diagnostic_services',
+      'section-alternative_wellness',
+    ]
+
+    const allLinks = screen.getAllByRole('link')
+    for (const sectionId of sectionIds) {
+      expect(
+        allLinks.some((link) => link.getAttribute('href') === `#${sectionId}`),
+        `Missing spotlight link to #${sectionId}`,
+      ).toBe(true)
+      expect(document.getElementById(sectionId)).toBeInTheDocument()
+    }
+  })
+
+  it('connects department detail page to active associated doctors and booking links', () => {
+    renderRoute('/departments/consulting-physician')
+    expect(screen.getByText(/Dr\. V\. S\. Lokare/i)).toBeInTheDocument()
+    const profileLinks = screen.getAllByRole('link', { name: /View Profile/i })
+    expect(
+      profileLinks.some((link) => link.getAttribute('href') === '/doctors/dr-v-s-lokare'),
+    ).toBe(true)
+    const bookLinks = screen.getAllByRole('link', { name: /Book Appointment/i })
+    expect(
+      bookLinks.some(
+        (link) =>
+          link.getAttribute('href') === '/book-appointment?department=consulting-physician',
+      ),
+    ).toBe(true)
   })
 
   it('filters doctors by search and speciality, renders Book Appointment links, and shows empty state on mismatch', () => {
@@ -135,7 +214,7 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     fireEvent.change(screen.getByLabelText(/Name \*/i), { target: { value: 'Aarav Sharma' } })
     fireEvent.change(screen.getByLabelText(/Mobile Number \*/i), { target: { value: '9820012345' } })
     fireEvent.change(screen.getByLabelText(/Message \*/i), {
-      target: { value: 'Requesting OPD hours confirmation for General Medicine.' },
+      target: { value: 'Requesting OPD hours confirmation for Consulting Physician.' },
     })
 
     fireEvent.click(screen.getByRole('button', { name: /Submit Enquiry/i }))
@@ -164,7 +243,7 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/Please select a department/i)
 
     fireEvent.change(screen.getByLabelText(/Select Department/i), {
-      target: { value: 'dermatology' },
+      target: { value: 'skin' },
     })
     fireEvent.change(screen.getByLabelText(/Select Doctor/i), {
       target: { value: 'dr-sunil-gandhi' },

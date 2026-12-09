@@ -35,7 +35,8 @@ export function DoctorsPage() {
     const normalized = query.trim().toLowerCase()
     return doctors.filter((doc) => {
       const matchesDept =
-        departmentFilter === 'all' || doc.departmentSlug === departmentFilter
+        departmentFilter === 'all' ||
+        publicCatalogService.matchesDepartmentSlug(doc.departmentSlug, departmentFilter)
       const matchesSpeciality =
         specialityFilter === 'all' || doc.specialisation === specialityFilter
       const matchesQuery =
