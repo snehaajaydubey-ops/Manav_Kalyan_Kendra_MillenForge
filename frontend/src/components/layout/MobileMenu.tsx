@@ -19,7 +19,7 @@ export function MobileMenu({ open, navItems, onClose }: MobileMenuProps) {
   if (!open) return null
 
   return (
-    <div className="lg:hidden border-t border-slate-200 bg-white shadow-sm">
+    <div className="lg:hidden border-t border-white/10 bg-[#183247] text-white shadow-sm">
       <div className="container-page py-4 space-y-4">
         <nav aria-label="Mobile navigation" className="grid gap-1">
           {navItems.map((item) => (
@@ -32,8 +32,8 @@ export function MobileMenu({ open, navItems, onClose }: MobileMenuProps) {
                 cn(
                   'rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
                   isActive
-                    ? 'bg-medical-50 text-medical-600 font-semibold'
-                    : 'text-[#183247] hover:bg-surface-50',
+                    ? 'bg-white/15 text-teal-200 font-semibold'
+                    : 'text-slate-200 hover:bg-white/10 hover:text-white',
                 )
               }
             >
@@ -42,14 +42,19 @@ export function MobileMenu({ open, navItems, onClose }: MobileMenuProps) {
           ))}
         </nav>
 
-        <div className="grid gap-2.5 border-t border-slate-100 pt-3 sm:grid-cols-2">
-          <Button variant="outline" size="default" asChild className="w-full">
+        <div className="grid gap-2.5 border-t border-white/10 pt-3 sm:grid-cols-2">
+          <Button
+            variant="outline"
+            size="default"
+            asChild
+            className="w-full border-white/25 bg-white/10 text-white hover:bg-white/20 hover:border-white/40 hover:text-white"
+          >
             <Link to="/login" onClick={onClose}>
               <LogIn className="h-4 w-4" />
               Patient Login
             </Link>
           </Button>
-          <Button size="default" asChild className="w-full">
+          <Button variant="secondary" size="default" asChild className="w-full">
             <Link to="/book-appointment" onClick={onClose}>
               <CalendarCheck className="h-4 w-4" />
               Book Appointment

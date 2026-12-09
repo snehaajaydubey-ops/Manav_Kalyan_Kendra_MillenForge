@@ -13,8 +13,26 @@ function renderRoute(initialEntry: string) {
 }
 
 describe('Phase 1 Public Website Routes & Interactive Flows', () => {
-  it('renders Prince Health Centre About Us, image, services, and branches on /', () => {
+  it('renders the visual home page with hero, departments, doctors, and ambulance numbers on /', () => {
     renderRoute('/')
+    expect(
+      screen.getByRole('heading', { level: 1, name: /Compassionate Healthcare for Every Life/i }),
+    ).toBeInTheDocument()
+    expect(screen.getAllByAltText('Manav Kalyan Kendra Logo')).toHaveLength(2)
+    expect(screen.getAllByText('98926 99518').length).toBeGreaterThanOrEqual(2)
+    expect(screen.getByText('98212 98086')).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Specialities & Outpatient Units/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: /Meet Our Specialists/i }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/Prince Health Centre & Branches/i)).toBeInTheDocument()
+    expect(screen.getByText(/Our Trustees & Social Workers/i)).toBeInTheDocument()
+  })
+
+  it('renders Prince Health Centre About Us, image, services, and branches on /about', () => {
+    renderRoute('/about')
     expect(
       screen.getByRole('heading', { level: 1, name: /Prince Health Centre/i }),
     ).toBeInTheDocument()
@@ -23,10 +41,8 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
         /Prince Health Centre was established in 1991 by Shri Nemji Karamshi Gangar \(PhD\)/i,
       ),
     ).toBeInTheDocument()
-    expect(within(screen.getByRole('main')).getAllByRole('img')).toHaveLength(1)
-    expect(screen.getAllByAltText('Manav Kalyan Kendra Logo')).toHaveLength(2)
-    expect(screen.getByText('98926 99518')).toBeInTheDocument()
-    expect(screen.getByText('98212 98086')).toBeInTheDocument()
+    expect(within(screen.getByRole('main')).getAllByRole('img')).toHaveLength(21)
+    expect(screen.getByAltText('Pharmacy')).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: /^Our Services$/i })).toBeInTheDocument()
     expect(screen.getByText('Family and Internal Medicine')).toBeInTheDocument()
     expect(screen.getByText('Other Charitable Service')).toBeInTheDocument()
@@ -35,6 +51,10 @@ describe('Phase 1 Public Website Routes & Interactive Flows', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('Shri K.V.O. Jain Manav Seva Kendra')).toBeInTheDocument()
     expect(screen.getByText('8879928421')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /AYUSH & Wellness/i }))
+    expect(screen.getByText('Ayurved & Homeopathy')).toBeInTheDocument()
+    expect(screen.queryByText('Family and Internal Medicine')).not.toBeInTheDocument()
   })
 
   it('contains strictly the 53 official Manav Kalyan Kendra brochure departments', () => {

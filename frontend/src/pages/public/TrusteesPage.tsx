@@ -152,12 +152,12 @@ function TrusteeProfileCard({
         className={
           isFeatured
             ? 'px-8 pb-8 pt-2 text-sm sm:text-base text-[#64748B]'
-            : 'pt-0 text-xs sm:text-sm text-[#64748B]'
+            : 'pt-0 pb-5 text-xs sm:text-sm text-[#64748B]'
         }
       >
         <div
-          className={`flex items-center rounded-xl border border-slate-100 bg-[#F4F8FB] transition-colors duration-300 group-hover:bg-medical-50/60 ${
-            isFeatured ? 'gap-3 p-5' : 'gap-2 p-3.5'
+          className={`flex items-center border-t border-slate-100 pt-3 ${
+            isFeatured ? 'gap-2.5' : 'gap-2'
           }`}
         >
           <MapPin className={isFeatured ? 'h-5 w-5 shrink-0 text-teal-600' : 'h-4 w-4 shrink-0 text-teal-600'} />
@@ -235,7 +235,7 @@ export function TrusteesPage() {
                 {featuredMembers.map((member) => (
                   <div
                     key={`${section.title}-${member.name}-${member.village}`}
-                    className="max-w-2xl"
+                    className="w-full"
                   >
                     <TrusteeProfileCard member={member} />
                   </div>
